@@ -1,0 +1,55 @@
+// ─── Math & Number Utilities ───────────────────────────────────────────────
+
+/**
+ * Add two numbers together.
+ * @param {number} a
+ * @param {number} b
+ * @returns {number}
+ */
+function add(a, b) {
+  if (typeof a !== "number" || typeof b !== "number") {
+    throw new TypeError("Both arguments must be numbers");
+  }
+  return a + b;
+}
+
+/**
+ * Divide a by b. Throws on division by zero.
+ * @param {number} a
+ * @param {number} b
+ * @returns {number}
+ */
+function divide(a, b) {
+  if (typeof a !== "number" || typeof b !== "number") {
+    throw new TypeError("Both arguments must be numbers");
+  }
+  if (b === 0) throw new Error("Division by zero");
+  return a / b;
+}
+
+/**
+ * Clamp a value between min and max.
+ * @param {number} value
+ * @param {number} min
+ * @param {number} max
+ * @returns {number}
+ */
+function clamp(value, min, max) {
+  if (min > max) throw new RangeError("min must be <= max");
+  return Math.min(Math.max(value, min), max);
+}
+
+/**
+ * Return the factorial of n (non-negative integer).
+ * @param {number} n
+ * @returns {number}
+ */
+function factorial(n) {
+  if (!Number.isInteger(n) || n < 0) {
+    throw new RangeError("n must be a non-negative integer");
+  }
+  if (n === 0 || n === 1) return 1;
+  return n * factorial(n - 1);
+}
+
+module.exports = { add, divide, clamp, factorial };
